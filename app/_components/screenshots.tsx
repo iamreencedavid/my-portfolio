@@ -24,7 +24,7 @@ export function Screenshots({ items }: { items: Shot[] }) {
   return (
     <>
       <ul
-        className={`grid gap-4 ${
+        className={`grid gap-x-5 gap-y-8 ${
           portrait
             ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
             : "sm:grid-cols-2"
@@ -35,7 +35,7 @@ export function Screenshots({ items }: { items: Shot[] }) {
             <button
               type="button"
               onClick={() => show(shot)}
-              className="focus-ring group block w-full cursor-zoom-in text-left"
+              className="focus-ring pressable group block w-full cursor-zoom-in rounded-2xl text-left"
             >
               <Image
                 src={shot.src}
@@ -46,11 +46,13 @@ export function Screenshots({ items }: { items: Shot[] }) {
                     ? "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                     : "(min-width: 640px) 50vw, 100vw"
                 }
-                className={`w-full rounded-lg border border-border transition-opacity group-hover:opacity-85 ${
+                className={`w-full rounded-2xl border border-border shadow-xs transition-opacity [@media(hover:hover)]:group-hover:opacity-85 ${
                   portrait ? "h-auto" : "aspect-video object-cover object-top"
                 }`}
               />
-              <span className="mt-2 block text-muted">{shot.caption}</span>
+              <span className="mt-3 block px-1 leading-snug text-muted-foreground">
+                {shot.caption}
+              </span>
             </button>
           </li>
         ))}
@@ -70,7 +72,7 @@ export function Screenshots({ items }: { items: Shot[] }) {
               src={open.src}
               alt={open.alt}
               sizes="95vw"
-              className="max-h-[82vh] w-auto rounded-lg object-contain"
+              className="max-h-[82vh] w-auto rounded-2xl object-contain"
             />
             <figcaption className="flex items-center justify-between gap-4 text-sm text-white">
               {open.caption}

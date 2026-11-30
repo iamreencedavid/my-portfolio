@@ -28,7 +28,7 @@ export function pageMetadata({
   description,
   path,
 }: {
-  title?: string; // file name, e.g. "skills.json"; omitted on the home page
+  title?: string; // e.g. "Projects"; omitted on the home page
   description: string;
   path: string;
 }): Metadata {

@@ -1,4 +1,4 @@
-// Contact data rendered in the editor pane as `contact.sh`.
+// Contact links for the nav, hero and footer.
 // The email lives in `site.email` (content/about.ts).
 export const contact = {
   tagline:

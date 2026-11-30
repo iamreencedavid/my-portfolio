@@ -1,4 +1,4 @@
-// Skills data rendered in the editor pane as `src/skills.json`.
+// Skills rendered on the home page under "Skills", one column per group.
 export const SKILL_MAX = 5;
 
 export const skills = {

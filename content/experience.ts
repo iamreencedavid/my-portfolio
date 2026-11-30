@@ -1,4 +1,4 @@
-// Experience data rendered in the editor pane as `src/experience.md`.
+// Experience rendered on the home page (company, title, period).
 // Highlights support inline **bold** and `code`.
 export const experience = {
   roles: [

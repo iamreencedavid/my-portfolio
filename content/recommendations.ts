@@ -1,4 +1,4 @@
-// Recommendations rendered on `recommendations.md`, as approved PR reviews.
+// Recommendations shown on the home page and in full on /recommendations.
 // Order here is the display order. Separate paragraphs in `text` with "\n\n".
 export type Recommendation = {
   name: string;

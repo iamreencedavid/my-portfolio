@@ -22,10 +22,11 @@ import inventoryLogin from "@/public/projects/sas-inventory/login.webp";
 import inventoryOrders from "@/public/projects/sas-inventory/orders.webp";
 import inventoryProducts from "@/public/projects/sas-inventory/products.webp";
 import inventorySales from "@/public/projects/sas-inventory/sales.webp";
+import officeworksLogo from "@/public/projects/officeworks/logo.png";
 
-// Projects rendered on the projects page, each given its own page at
-// /projects/<slug> (opened as a `<slug>.md` tab).
-// Order here is the display order and the prev/next order.
+// Projects rendered on /projects, each with its own page at /projects/<slug>.
+// Order here is the display order and the prev/next order; the `featured`
+// ones appear under "Selected work" on the home page, in this order.
 export type Project = {
   slug: string;
   name: string;
@@ -41,6 +42,14 @@ export type Project = {
     | "box"
     | "clock"
     | "phone";
+  featured?: boolean; // show under "Selected work" on the home page
+  // Card preview image. "screen" fills the card, "phone" sits as a device
+  // screenshot on a grey card, "logo" is centred on a white card.
+  cover?: {
+    src: StaticImageData;
+    alt: string;
+    style: "screen" | "phone" | "logo";
+  };
   live?: string; // shows "live ↗" when set
   code?: string; // repo URL; without it the project is marked "private"
   // Project page only; each part is hidden until set.
@@ -57,12 +66,7 @@ export type Project = {
 };
 
 export type FeatureIcon =
-  | "bolt"
-  | "realtime"
-  | "cube"
-  | "chart"
-  | "shield"
-  | "users";
+  "bolt" | "realtime" | "cube" | "chart" | "shield" | "users";
 
 export const projects: { sort: string; items: Project[] } = {
   sort: "sorted by impact",
@@ -81,6 +85,8 @@ export const projects: { sort: string; items: Project[] } = {
         "no-sql",
       ],
       icon: "cart",
+      featured: true,
+      cover: { src: officeworksLogo, alt: "Officeworks logo", style: "logo" },
       live: "https://officeworks.com.au",
       skills: [
         "React.js",
@@ -116,87 +122,6 @@ export const projects: { sort: string; items: Project[] } = {
       ],
     },
     {
-      slug: "sas-ordering",
-      name: "SAS Ordering System",
-      description:
-        "Mobile ordering app for Sip and Simple, connected to the SAS Inventory System.",
-      tags: ["react native", "expo", "eas", "typescript"],
-      icon: "phone",
-      highlights: [
-        {
-          items: [
-            "Ability to place an order",
-            "Print receipt",
-            "Works offline",
-            "Sign in",
-            "Connected to the SAS Inventory System for updated data",
-          ],
-        },
-      ],
-      screenshots: [
-        {
-          src: orderingLogin,
-          alt: "Sign-in screen with email and password",
-          caption: "Sign-in",
-        },
-        {
-          src: orderingMenu,
-          alt: "Menu grid of coffee and frappe items with prices",
-          caption: "Menu by category",
-        },
-        {
-          src: orderingMenuFilter,
-          alt: "Menu filtered to the Frappe category",
-          caption: "Category filter",
-        },
-        {
-          src: orderingCart,
-          alt: "Order cart with item quantities and total",
-          caption: "Order cart",
-        },
-        {
-          src: orderingPayment,
-          alt: "Payment screen with dine-in or take-out, discounts, cash or G-Cash and change",
-          caption: "Payment — discounts, cash or G-Cash, change",
-        },
-        {
-          src: orderingComplete,
-          alt: "Sale completed screen with the receipt summary",
-          caption: "Sale completed",
-        },
-        {
-          src: orderingReceipt,
-          alt: "Virtual thermal printer preview of an 80 mm receipt",
-          caption: "Receipt preview — virtual thermal printer",
-        },
-        {
-          src: orderingSales,
-          alt: "Daily sales summary with orders waiting to sync",
-          caption: "Daily sales",
-        },
-        {
-          src: orderingOrder,
-          alt: "Order details with re-print, refund and delete actions",
-          caption: "Order details — re-print, refund, delete",
-        },
-        {
-          src: orderingRefund,
-          alt: "Refund confirmation dialog",
-          caption: "Refund confirmation",
-        },
-        {
-          src: orderingSync,
-          alt: "Sync settings to pull menu data and push saved orders",
-          caption: "Sync with SAS Inventory — pull menu, push orders",
-        },
-        {
-          src: orderingPrinter,
-          alt: "Bluetooth printer settings with paper size and auto-print",
-          caption: "Bluetooth printer settings",
-        },
-      ],
-    },
-    {
       slug: "sas-inventory",
       name: "SAS Inventory Management",
       description:
@@ -210,6 +135,12 @@ export const projects: { sort: string; items: Project[] } = {
         "postgresql",
       ],
       icon: "box",
+      featured: true,
+      cover: {
+        src: inventoryDashboard,
+        alt: "SAS Inventory dashboard",
+        style: "screen",
+      },
       live: "https://sas-inventory-system.vercel.app",
       // Draft bullets from the screenshots; edit freely.
       highlights: [
@@ -301,6 +232,93 @@ export const projects: { sort: string; items: Project[] } = {
       ],
     },
     {
+      slug: "sas-ordering",
+      name: "SAS Ordering System",
+      description:
+        "Mobile ordering app for Sip and Simple, connected to the SAS Inventory System.",
+      tags: ["react native", "expo", "eas", "typescript"],
+      icon: "phone",
+      featured: true,
+      cover: {
+        src: orderingMenu,
+        alt: "SAS Ordering menu screen",
+        style: "phone",
+      },
+      highlights: [
+        {
+          items: [
+            "Ability to place an order",
+            "Print receipt",
+            "Works offline",
+            "Sign in",
+            "Connected to the SAS Inventory System for updated data",
+          ],
+        },
+      ],
+      screenshots: [
+        {
+          src: orderingLogin,
+          alt: "Sign-in screen with email and password",
+          caption: "Sign-in",
+        },
+        {
+          src: orderingMenu,
+          alt: "Menu grid of coffee and frappe items with prices",
+          caption: "Menu by category",
+        },
+        {
+          src: orderingMenuFilter,
+          alt: "Menu filtered to the Frappe category",
+          caption: "Category filter",
+        },
+        {
+          src: orderingCart,
+          alt: "Order cart with item quantities and total",
+          caption: "Order cart",
+        },
+        {
+          src: orderingPayment,
+          alt: "Payment screen with dine-in or take-out, discounts, cash or G-Cash and change",
+          caption: "Payment — discounts, cash or G-Cash, change",
+        },
+        {
+          src: orderingComplete,
+          alt: "Sale completed screen with the receipt summary",
+          caption: "Sale completed",
+        },
+        {
+          src: orderingReceipt,
+          alt: "Virtual thermal printer preview of an 80 mm receipt",
+          caption: "Receipt preview — virtual thermal printer",
+        },
+        {
+          src: orderingSales,
+          alt: "Daily sales summary with orders waiting to sync",
+          caption: "Daily sales",
+        },
+        {
+          src: orderingOrder,
+          alt: "Order details with re-print, refund and delete actions",
+          caption: "Order details — re-print, refund, delete",
+        },
+        {
+          src: orderingRefund,
+          alt: "Refund confirmation dialog",
+          caption: "Refund confirmation",
+        },
+        {
+          src: orderingSync,
+          alt: "Sync settings to pull menu data and push saved orders",
+          caption: "Sync with SAS Inventory — pull menu, push orders",
+        },
+        {
+          src: orderingPrinter,
+          alt: "Bluetooth printer settings with paper size and auto-print",
+          caption: "Bluetooth printer settings",
+        },
+      ],
+    },
+    {
       slug: "sas-attendance",
       name: "SAS Attendance Monitoring",
       description:
@@ -314,6 +332,12 @@ export const projects: { sort: string; items: Project[] } = {
         "postgresql",
       ],
       icon: "clock",
+      featured: true,
+      cover: {
+        src: dashboard,
+        alt: "SAS Attendance dashboard of live staff status",
+        style: "screen",
+      },
       live: "https://sas-attendance-monitoring.vercel.app",
       highlights: [
         {

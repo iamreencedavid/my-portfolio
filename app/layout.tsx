@@ -1,25 +1,18 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Funnel_Sans } from "next/font/google";
 import { about, site } from "@/content/about";
 import { pageMetadata } from "./_components/seo";
-import { BootScreen } from "./_components/boot-screen";
-import { ThemeSettings } from "./_components/theme-settings";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const funnelSans = Funnel_Sans({
+  variable: "--font-funnel-sans",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   ...pageMetadata({ description: site.description, path: "/" }),
   metadataBase: new URL(site.url),
-  // Pages set just their file name, e.g. "skills.json · <site.title>".
+  // Sub-pages set a short title, e.g. "Projects · <site.title>".
   title: { default: site.title, template: `%s · ${site.title}` },
   applicationName: site.brand,
   authors: [{ name: site.owner, url: site.url }],
@@ -34,26 +27,25 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
+
+// Before paint: the theme the visitor picked with the toggle, else light.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${funnelSans.variable} antialiased`}
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var d=document.documentElement,t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(sessionStorage.getItem("booted")==="1")d.setAttribute("data-booted","")}catch(e){}})()`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col font-mono">
-        {children}
-        <ThemeSettings />
-        <BootScreen />
-      </body>
+      <body className="flex min-h-dvh flex-col font-sans">{children}</body>
     </html>
   );
 }
