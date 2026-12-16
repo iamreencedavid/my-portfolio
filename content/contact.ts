@@ -8,5 +8,5 @@ export const contact = {
   replyNote: "Replies within 24h",
   // Google Drive direct-download link (file must be shared as "Anyone with the link").
   resume:
-    "https://drive.google.com/file/d/1Bx1UEQlOspMWz8tWtFRR5hUMQINIKNhO/view?usp=sharing",
+    "https://drive.google.com/file/d/1chRf1n4m-oQpdokmLp3HnEQj0yXBrEbu/view?usp=sharing",
 };
